@@ -1,6 +1,6 @@
 /*
 Task: https://app.codility.com/programmers/trainings/3/diamonds_count/
-Score: https://app.codility.com/demo/results/trainingJ9YSVB-DXN/
+Score: https://app.codility.com/demo/results/training7EGY88-PKH/
 
 Strategy:
 1. Group the points by their x-coordinate (and also by y-coordinate, to facilitate quick lookups).
@@ -16,11 +16,11 @@ determine the midpoint (ym) and the required offset (dx).
 typedef struct {
     int x;
     int y;
-} Punkt;
+} Point;
 
-int cmp_po_x(const void *a, const void *b) {
-    const Punkt *pa = (const Punkt *)a;
-    const Punkt *pb = (const Punkt *)b;
+int cmp_by_x(const void *a, const void *b) {
+    const Point *pa = (const Point *)a;
+    const Point *pb = (const Point *)b;
     
     if (pa->x < pb->x) return -1;
     if (pa->x > pb->x) return 1;
@@ -31,9 +31,9 @@ int cmp_po_x(const void *a, const void *b) {
     return 0;
 }
 
-int cmp_po_y(const void *a, const void *b) {
-    const Punkt *pa = (const Punkt *)a;
-    const Punkt *pb = (const Punkt *)b;
+int cmp_by_y(const void *a, const void *b) {
+    const Point *pa = (const Point *)a;
+    const Point *pb = (const Point *)b;
     
     if (pa->y < pb->y) return -1;
     if (pa->y > pb->y) return 1;
@@ -57,24 +57,24 @@ int solution(int X[], int Y[], int N) {
     memcpy(X1, X, N * sizeof(int));
     memcpy(Y1, Y, N * sizeof(int));
 
-    Punkt punkty[N];
+    Point points[N];
     for (int i = 0; i < N; i++) {
-        punkty[i].x = X[i];
-        punkty[i].y = Y[i];
+        points[i].x = X[i];
+        points[i].y = Y[i];
     }
 
-    qsort(punkty, N, sizeof(Punkt), cmp_po_x);
+    qsort(points, N, sizeof(Point), cmp_by_x);
 
     for (int i = 0; i < N; i++) {
-        X[i] = punkty[i].x;
-        Y[i] = punkty[i].y;
+        X[i] = points[i].x;
+        Y[i] = points[i].y;
     }
 
-    qsort(punkty, N, sizeof(Punkt), cmp_po_y);
+    qsort(points, N, sizeof(Point), cmp_by_y);
 
     for (int i = 0; i < N; i++) {
-        X1[i] = punkty[i].x;
-        Y1[i] = punkty[i].y;
+        X1[i] = points[i].x;
+        Y1[i] = points[i].y;
     }
 
     int diamonds = 0;
